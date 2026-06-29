@@ -1,0 +1,39 @@
+### 1. 提交领养申请（申请领养 id=1 的小白）
+POST http://localhost:8080/api/applications
+Content-Type: application/json
+
+{
+  "petId": 1,
+  "applicantName": "张三",
+  "phone": "13800138001",
+  "address": "北京市朝阳区xxx小区"
+}
+
+### 2. 提交另一个申请（申请领养 id=2 的咪咪）
+POST http://localhost:8080/api/applications
+Content-Type: application/json
+
+{
+  "petId": 2,
+  "applicantName": "李四",
+  "phone": "13800138002",
+  "address": "上海市浦东新区xxx路"
+}
+
+### 3. 查询申请状态（id=1）
+GET http://localhost:8080/api/applications/1
+
+### 4. 查询申请状态（id=2）
+GET http://localhost:8080/api/applications/2
+
+### 5. 根据手机号查询申请（张三）
+GET http://localhost:8080/api/applications/phone/13800138001
+
+### 6. 审核通过（id=1，审核员ID=1）
+PUT http://localhost:8080/api/applications/1/review?status=1&reviewerId=1&remark=审核通过，可以领养
+
+### 7. 审核拒绝（id=2，审核员ID=1）
+PUT http://localhost:8080/api/applications/2/review?status=2&reviewerId=1&remark=不符合领养条件
+
+### 8. 查询所有宠物（验证状态变化）
+GET http://localhost:8080/api/pets
