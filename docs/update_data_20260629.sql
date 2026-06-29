@@ -26,3 +26,9 @@ UPDATE pet SET breed = '白猫' WHERE id = 22;
 
 -- 验证修改结果
 SELECT id, name, breed FROM pet WHERE id IN (3, 7, 8, 10, 12, 15, 16, 22);
+
+-- 7. id=17 黑豹 → 名字改成 小虎
+UPDATE pet SET name = '小虎' WHERE id = 17;
+
+-- 8. id=19 铁蛋 → 名字改成 冬冬，品种改为 五黑犬
+UPDATE pet SET breed = '五黑犬', name = '冬冬' WHERE id = 19;
